@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Generator Profesional | PT. LSKK & Logic Frame Indonesia</title>
+    
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* Custom styles to apply the Inter font */
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Custom styling for checkboxes */
+        .custom-checkbox:checked {
+            background-color: #3b82f6; /* blue-500 */
+            border-color: #3b82f6; /* blue-500 */
+        }
+        .custom-checkbox:checked::before {
+            content: '✓';
+            color: white;
+            font-size: 12px;
+            line-height: 16px;
+            text-align: center;
+            display: block;
+        }
+        
+        /* Custom styling for slider thumb */
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            background: #3b82f6; /* blue-500 */
+            cursor: pointer;
+            border-radius: 50%;
+            margin-top: -6px;
+        }
+
+        input[type=range]::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            background: #3b82f6; /* blue-500 */
+            cursor: pointer;
+            border-radius: 50%;
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-200 flex items-center justify-center min-h-screen p-4">
+
+    <div class="w-full max-w-md">
+        <!-- Main Title -->
+        <header class="text-center mb-8">
+            <h1 class="text-3xl font-bold text-white mb-2">Password Generator</h1>
+            <p class="text-slate-400">Buat password yang kuat dan aman dengan mudah.</p>
+        </header>
+
+        <!-- Generator Card -->
+        <main class="bg-slate-800 p-6 rounded-xl shadow-2xl shadow-slate-950/50 border border-slate-700">
+            
+            <!-- Password Display -->
+            <div class="relative flex items-center mb-6">
+                <input type="text" id="passwordOutput" readonly class="w-full bg-slate-900 text-white text-lg font-mono p-4 pr-16 rounded-lg border border-slate-700 focus:outline-none" placeholder="Klik 'Generate' untuk memulai">
+                <button id="copyButton" class="absolute right-2 top-1/2 -translate-y-1/2 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-3 rounded-md transition-all duration-200 flex items-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-clipboard-check" viewBox="0 0 16 16">
+                        <path fill-rule="evenodd" d="M10.854 7.146a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 1 1 .708-.708L7.5 9.793l2.646-2.647a.5.5 0 0 1 .708 0z"/>
+                        <path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1v-1z"/>
+                        <path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3z"/>
+                    </svg>
+                    <span id="copyButtonText">Copy</span>
+                </button>
+            </div>
+
+            <!-- Configuration Options -->
+            <div class="space-y-5">
+                <!-- Length Slider -->
+                <div class="space-y-2">
+                    <div class="flex justify-between items-center">
+                        <label for="length" class="font-medium text-slate-300">Panjang Karakter</label>
+                        <span id="lengthValue" class="text-blue-400 font-bold text-lg">16</span>
+                    </div>
+                    <input type="range" id="length" min="6" max="32" value="16" class="w-full h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer">
+                </div>
+
+                <!-- Character Type Checkboxes -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="flex items-center">
+                        <input id="uppercase" type="checkbox" checked class="custom-checkbox w-4 h-4 text-blue-600 bg-slate-700 border-slate-600 rounded focus:ring-blue-500 focus:ring-2 appearance-none">
+                        <label for="uppercase" class="ml-3 text-sm font-medium text-slate-300">Sertakan Huruf Besar (A-Z)</label>
+                    </div>
+                    <div class="flex items-center">
+                        <input id="lowercase" type="checkbox" checked class="custom-checkbox w-4 h-4 text-blue-600 bg-slate-700 border-slate-600 rounded focus:ring-blue-500 focus:ring-2 appearance-none">
+                        <label for="lowercase" class="ml-3 text-sm font-medium text-slate-300">Sertakan Huruf Kecil (a-z)</label>
+                    </div>
+                    <div class="flex items-center">
+                        <input id="numbers" type="checkbox" checked class="custom-checkbox w-4 h-4 text-blue-600 bg-slate-700 border-slate-600 rounded focus:ring-blue-500 focus:ring-2 appearance-none">
+                        <label for="numbers" class="ml-3 text-sm font-medium text-slate-300">Sertakan Angka (0-9)</label>
+                    </div>
+                    <div class="flex items-center">
+                        <input id="symbols" type="checkbox" class="custom-checkbox w-4 h-4 text-blue-600 bg-slate-700 border-slate-600 rounded focus:ring-blue-500 focus:ring-2 appearance-none">
+                        <label for="symbols" class="ml-3 text-sm font-medium text-slate-300">Sertakan Simbol (!@#$)</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Generate Button -->
+            <div class="mt-8">
+                <button id="generateButton" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-lg transition-all duration-200 transform hover:scale-105">
+                    Generate Password
+                </button>
+            </div>
+
+        </main>
+
+        <!-- Footer with Branding -->
+        <footer class="mt-8 text-center text-slate-500 text-sm">
+            <p class="mb-4">Dipersembahkan oleh:</p>
+            <div class="flex justify-center items-center gap-6 sm:gap-8">
+                <!-- PT. LSKK -->
+                <a href="https://lskk.co.id/" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center gap-2 hover:text-slate-300 transition-colors">
+                    <img src="https://placehold.co/120x40/1e293b/94a3b8?text=LSKK" alt="Logo PT. LSKK" class="h-8 rounded">
+                    <span>PT. LSKK</span>
+                </a>
+                <!-- Logic Frame Indonesia -->
+                <a href="https://logic-frame-indonesia.sta.my.id/" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center gap-2 hover:text-slate-300 transition-colors">
+                    <img src="https://placehold.co/120x40/1e293b/94a3b8?text=Logic+Frame" alt="Logo Logic Frame Indonesia" class="h-8 rounded">
+                    <span>Logic Frame Indonesia</span>
+                </a>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Wait for the DOM to be fully loaded before running the script
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- DOM Element References ---
+            const lengthSlider = document.getElementById('length');
+            const lengthValue = document.getElementById('lengthValue');
+            const passwordOutput = document.getElementById('passwordOutput');
+            const generateButton = document.getElementById('generateButton');
+            const copyButton = document.getElementById('copyButton');
+            const copyButtonText = document.getElementById('copyButtonText');
+            
+            const includeUppercase = document.getElementById('uppercase');
+            const includeLowercase = document.getElementById('lowercase');
+            const includeNumbers = document.getElementById('numbers');
+            const includeSymbols = document.getElementById('symbols');
+
+            // --- Character Sets ---
+            const uppercaseChars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+            const lowercaseChars = 'abcdefghijklmnopqrstuvwxyz';
+            const numberChars = '0123456789';
+            const symbolChars = '!@#$%^&*()_+-=[]{}|;:,.<>?';
+
+            /**
+             * Generates a random password based on selected criteria.
+             */
+            function generatePassword() {
+                const length = parseInt(lengthSlider.value, 10);
+                let charset = '';
+                let password = '';
+
+                // Build the character set based on user selections
+                if (includeUppercase.checked) charset += uppercaseChars;
+                if (includeLowercase.checked) charset += lowercaseChars;
+                if (includeNumbers.checked) charset += numberChars;
+                if (includeSymbols.checked) charset += symbolChars;
+
+                // Handle case where no options are selected
+                if (charset === '') {
+                    passwordOutput.value = 'Pilih minimal satu opsi';
+                    return;
+                }
+
+                // Generate the password by picking random characters from the set
+                for (let i = 0; i < length; i++) {
+                    const randomIndex = Math.floor(Math.random() * charset.length);
+                    password += charset[randomIndex];
+                }
+
+                passwordOutput.value = password;
+            }
+
+            /**
+             * Copies the generated password to the clipboard.
+             * Uses a fallback for environments where navigator.clipboard might be restricted.
+             */
+            function copyToClipboard() {
+                const password = passwordOutput.value;
+                if (!password || password === 'Pilih minimal satu opsi') return;
+
+                // Create a temporary textarea element to hold the password
+                const tempInput = document.createElement('textarea');
+                tempInput.value = password;
+                document.body.appendChild(tempInput);
+                
+                // Select and copy the text
+                tempInput.select();
+                document.execCommand('copy');
+                
+                // Remove the temporary element
+                document.body.removeChild(tempInput);
+
+                // Provide visual feedback to the user
+                copyButtonText.textContent = 'Copied!';
+                copyButton.classList.remove('bg-blue-600', 'hover:bg-blue-700');
+                copyButton.classList.add('bg-green-600');
+
+                setTimeout(() => {
+                    copyButtonText.textContent = 'Copy';
+                    copyButton.classList.remove('bg-green-600');
+                    copyButton.classList.add('bg-blue-600', 'hover:bg-blue-700');
+                }, 2000);
+            }
+
+            // --- Event Listeners ---
+
+            // Update length display when slider is moved
+            lengthSlider.addEventListener('input', (e) => {
+                lengthValue.textContent = e.target.value;
+            });
+
+            // Generate a new password on button click
+            generateButton.addEventListener('click', generatePassword);
+
+            // Copy password to clipboard on button click
+            copyButton.addEventListener('click', copyToClipboard);
+
+            // --- Initial State ---
+            // Generate a password when the page first loads
+            generatePassword();
+        });
+    </script>
+
+</body>
+</html>
